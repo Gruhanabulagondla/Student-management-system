@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>Add Student</h2>
+
+    <form action="/add" method="POST">
+        <label>Student Name:</label>
+        <input type="text" name="name" placeholder="Enter student name">
+
+        <br><br>
+
+        <label>Roll Number:</label>
+        <input type="text" name="roll_number" placeholder="Enter roll number">
+
+        <br><br>
+
+        <label>Course:</label>
+        <input type="text" name="course" placeholder="Enter course">
+
+        <br><br>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <hr>
+    <form method="GET" action="/">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search student..."
+    >
+
+    <button type="submit">Search</button>
+    </form>
+    <h2>Students List</h2>
+    <p>Total Students: {{ students|length }}</p>
+    <table border="1">
+        <tr>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+
+        {% for student in students %}
+<tr>
+    <td>{{ student["roll_number"] }}</td>
+    <td>{{ student["name"] }}</td>
+    <td>{{ student["course"] }}</td>
+    <td>
+        <a href="/edit/{{ student['id'] }}">
+        <button type="button">Edit </button>
+        </a>
+        <a href="/delete/{{ student['id'] }}">
+        <button type="button">Delete</button>
+        </a>
+    </td>
+</tr>
+{% endfor %}
+    </table>
+
+</body>
+</html>
